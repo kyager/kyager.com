@@ -189,7 +189,8 @@ section {
   padding-block: 6rem;
 }
 
-.hero::before {
+.hero::before,
+.page-intro::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -402,6 +403,99 @@ footer .actions {
   justify-content: center;
 }
 
+/* AWS map */
+nav a[aria-current="page"] {
+  color: var(--accent);
+}
+
+.page-intro {
+  position: relative;
+  isolation: isolate;
+  padding-block: 2.5rem;
+}
+
+.page-intro .lead,
+.page-intro .actions {
+  margin-top: 1rem;
+}
+
+.map {
+  padding-block: 2.5rem;
+}
+
+.page-intro h1 {
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  margin-top: .5rem;
+}
+
+.map {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.node {
+  display: block;
+  width: 100%;
+  text-align: left;
+  color: var(--text);
+  background: var(--card);
+  border-radius: .75rem;
+  padding: .75rem 1rem;
+  font-weight: 600;
+  transition: border-color .15s;
+}
+
+.node:hover,
+.node[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+
+.node[aria-pressed="true"] {
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.node small {
+  display: block;
+  color: var(--muted);
+  font: 400 .8125rem var(--mono);
+}
+
+.wire {
+  width: 1px;
+  height: 1.5rem;
+  margin: auto;
+  background: color-mix(in srgb, var(--accent) 50%, transparent);
+}
+
+.zone {
+  border: 1px dashed color-mix(in srgb, var(--muted) 45%, transparent);
+  border-radius: 1rem;
+  padding: .75rem;
+}
+
+.zone > span {
+  display: block;
+  margin-bottom: .5rem;
+  font: .75rem var(--mono);
+  color: var(--muted);
+}
+
+.side {
+  margin-top: 2.5rem;
+}
+
+.side .node {
+  margin-top: .75rem;
+  border-style: dashed;
+}
+
+.detail {
+  position: sticky;
+  top: 4.5rem;
+}
+
 /* Responsive and motion */
 @media (max-width: 800px) {
   section {
@@ -423,8 +517,32 @@ footer .actions {
     margin-top: 1rem;
   }
 
+  .bar {
+    padding: 0 .75rem;
+    gap: .5rem;
+  }
+
+  .logo,
   nav a {
+    white-space: nowrap;
+  }
+
+  nav {
+    gap: .5rem;
+  }
+
+  nav a:not(.page-link) {
     display: none;
+  }
+
+  .map {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .detail {
+    top: auto;
+    bottom: .75rem;
+    background: var(--bg);
   }
 }
 
@@ -433,7 +551,26 @@ footer .actions {
     scroll-behavior: auto;
   }
 
-  a.card {
+  a.card,
+  .node {
     transition: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .bar {
+    padding: 0 .5rem;
+  }
+
+  .logo::before {
+    display: none;
+  }
+
+  nav {
+    font-size: .8125rem;
+  }
+
+  nav button {
+    padding: .125rem .5rem;
   }
 }
