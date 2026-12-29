@@ -290,7 +290,12 @@ h2 {
   margin: .5rem 0 2.5rem;
 }
 
-h3 {
+.subhead {
+  margin: 2.5rem 0 1rem;
+}
+
+h3,
+.card h4 {
   font-size: 1.125rem;
   line-height: 1.5;
   font-weight: 600;
