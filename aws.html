@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How kyager.com runs on AWS</title>
+<meta name="claude:search" content="Interactive AWS architecture map for kyager.com. Select a component to see what it does, or step through a visitor's request from DNS to the Nginx server.">
+<style>
+:root{--bg:#f3f6f8;--box:#fff;--ink:#132433;--mute:#536877;--line:#b7c6d1;--hot:#b45309;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1a24;--box:#172835;--ink:#e8f0f5;--mute:#9fb3c1;--line:#3a5366;--hot:#fbbf24;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e1a24;--box:#172835;--ink:#e8f0f5;--mute:#9fb3c1;--line:#3a5366;--hot:#fbbf24;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:62rem;margin:auto;padding:1.5rem 1rem;display:grid;gap:1.25rem;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start}
+header{grid-column:1/-1}h1{margin:0;font-size:1.7rem}h2{margin:0 0 .5rem;font-size:1.15rem}p{margin:.4rem 0;color:var(--mute)}
+button{font:inherit;color:inherit;cursor:pointer;background:var(--box);border:2px solid var(--line);border-radius:8px;padding:.6rem .8rem}
+button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.node{display:block;width:100%;text-align:left}.node small{display:block;color:var(--mute)}
+.node[aria-pressed=true]{border-color:var(--hot);box-shadow:0 0 0 2px var(--hot)}
+.wire{height:1.5rem;width:2px;margin:auto;background:var(--line)}
+.zone{border:2px dashed var(--line);border-radius:12px;padding:.75rem}.zone>span{display:block;color:var(--mute);font-size:.85rem;margin-bottom:.5rem}
+aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + 1rem);background:var(--box);border-top:4px solid var(--hot);padding:1rem;border-radius:8px}
+.side{margin-top:1.5rem}.side .node{margin-top:.5rem;border-style:dashed}
+@media (max-width:700px){main{grid-template-columns:minmax(0,1fr)}aside{position:sticky;top:auto;bottom:env(safe-area-inset-bottom,0px);order:3}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>How kyager.com runs on AWS</h1>
+<p>Select any part, or follow a visitor’s request one step at a time.</p>
+<button id="next">Follow a request</button>
+</header>
+<div>
+<button class="node" data-k="user">Visitor<small>Web browser</small></button><div class="wire"></div>
+<button class="node" data-k="dns">Route 53<small>DNS for kyager.com</small></button><div class="wire"></div>
+<div class="zone"><span>Default VPC in us-east-1</span>
+<button class="node" data-k="alb">Application Load Balancer<small>kyager-alb, zones 1c and 1d</small></button><div class="wire"></div>
+<button class="node" data-k="tg">Target group<small>kyager-tg, port 80</small></button><div class="wire"></div>
+<div class="zone"><span>Firewall web-sg, zone us-east-1c</span>
+<button class="node" data-k="ec2">EC2 running Nginx<small>t3.micro, 1 healthy server</small></button></div>
+</div>
+<div class="side"><h2>Not part of the request path</h2>
+<button class="node" data-k="ssh">SSH access<small>Admin login, port 22</small></button>
+<button class="node" data-k="s3">S3 bucket “kyager.com”<small>No connection found</small></button></div>
+</div>
+<aside aria-live="polite"><h2 id="t"></h2><p id="d"></p></aside>
+</main>
+<script>
+const info={
+user:['Visitor','Someone types kyager.com into a browser. The browser first asks DNS where to go.'],
+dns:['Route 53','An alias A record points kyager.com at the load balancer. The browser then connects to the load balancer directly.'],
+alb:['Load balancer','The public front door. Its firewall, alb-sg, accepts ports 80 and 443 from anywhere. It spans two availability zones.'],
+tg:['Target group','The list of servers the load balancer can send requests to, with a health check on each. It holds one server, currently healthy.'],
+ec2:['Web server','Nginx answers on port 80. The firewall allows web traffic only from the load balancer, so visitors can’t reach the server’s web port directly. There is no database. The response returns through the load balancer.'],
+ssh:['SSH access','Port 22 is open to a single trusted IP address.'],
+s3:['S3 bucket','A bucket named kyager.com exists, but nothing in the export shows the web server or DNS using it.']};
+const path=['user','dns','alb','tg','ec2'],nodes=document.querySelectorAll('.node'),next=document.getElementById('next');
+let step=-1;
+function show(k){
+  nodes.forEach(n=>n.setAttribute('aria-pressed',n.dataset.k===k));
+  document.getElementById('t').textContent=info[k][0];
+  document.getElementById('d').textContent=info[k][1];
+  step=path.indexOf(k);
+  next.textContent=step<0?'Follow a request':step===path.length-1?'Start over':'Next step';
+}
+nodes.forEach(n=>n.onclick=()=>show(n.dataset.k));
+next.onclick=()=>show(path[(step+1)%path.length]);
+show('user');
+</script>
+</body>
+</html>
