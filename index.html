@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kira Yager — System Administrator</title>
+  <meta name="description" content="Resume of Kira Yager, system administrator and web developer.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#fff, #030712);
+      --card: light-dark(#f9fafb, #0b1120);
+      --text: light-dark(#030712, #f9fafb);
+      --muted: light-dark(#4b5563, #9ca3af);
+      --line: light-dark(rgb(3 7 18 / .08), rgb(255 255 255 / .1));
+      --accent: light-dark(#0369a1, #38bdf8);
+      --sans: Inter, ui-sans-serif, system-ui, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
+    body { background: var(--bg); color: var(--text); font: 400 1rem/1.75 var(--sans); -webkit-font-smoothing: antialiased; overflow-wrap: break-word; }
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    header { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(8px); }
+    .bar { max-width: 72rem; margin: auto; height: 3.5rem; padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; position: relative; }
+    .logo { font-weight: 700; letter-spacing: -.02em; display: flex; align-items: center; gap: .5rem; }
+    .logo::before { content: ""; width: 1.25rem; height: 1.25rem; border-radius: .375rem; background: linear-gradient(135deg, #38bdf8, #818cf8); }
+    nav { display: flex; align-items: center; gap: 1.5rem; font-size: .875rem; font-weight: 600; }
+    button { font: inherit; background: none; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: .125rem .75rem; cursor: pointer; }
+
+    .popover-trigger { position: relative; }
+    .popover { position: absolute; top: 100%; right: 0; background: var(--card); border: 1px solid var(--line); border-radius: 0 0 .75rem .75rem; padding: 1.5rem; min-width: 18rem; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, .15), 0 10px 10px -5px rgba(0, 0, 0, .04); display: none; z-index: 100; animation: slideDown .2s ease-out; }
+    .popover.open { display: block; }
+    @keyframes slideDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .popover h4 { font-size: .875rem; font-weight: 600; color: var(--text); margin-bottom: 1rem; }
+    .popover-item { display: flex; align-items: center; gap: .5rem; padding: .5rem 0; }
+    .popover-item a, .popover-item span { font-size: .875rem; color: var(--muted); display: block; word-break: break-all; }
+    .popover-item a { color: var(--accent); font-weight: 500; }
+    .popover-item a:hover { text-decoration: underline; }
+
+    .frame { max-width: 72rem; margin: auto; border-inline: 1px solid var(--line); }
+    section { border-bottom: 1px solid var(--line); padding: 5rem 2rem; }
+
+    .hero { position: relative; isolation: isolate; display: grid; grid-template-columns: 1.15fr .85fr; gap: 3rem; align-items: center; padding-block: 6rem; }
+    .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 3rem 3rem; mask-image: radial-gradient(ellipse at top, #000, transparent 75%); }
+    h1 { font-size: clamp(2.75rem, 7vw, 5rem); line-height: 1.02; letter-spacing: -.05em; font-weight: 600; text-wrap: balance; }
+    h1 span { background: linear-gradient(90deg, #0ea5e9, #6366f1); background-clip: text; color: transparent; }
+    .lead { color: var(--muted); font-size: 1.125rem; margin-top: 1.5rem; max-width: 36rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+    .btn { border-radius: 999px; padding: .625rem 1.25rem; font-size: .875rem; font-weight: 600; border: 1px solid var(--line); }
+    .btn.primary { background: var(--text); color: var(--bg); }
+    .btn:hover { border-color: var(--accent); }
+
+    .code { background: #030712; color: #e5e7eb; border: 1px solid rgb(255 255 255 / .12); border-radius: 1rem; box-shadow: 0 25px 50px -12px rgb(2 6 23 / .35); overflow: hidden; }
+    .code .dots { padding: .75rem 1rem; border-bottom: 1px solid rgb(255 255 255 / .1); font: .75rem var(--mono); color: #9ca3af; }
+    pre { padding: 1.25rem; overflow-x: auto; font: .8125rem/1.9 var(--mono); }
+    .k { color: #f472b6; } .p { color: #7dd3fc; } .s { color: #86efac; }
+
+    .eyebrow { font: 500 .75rem var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--accent); }
+    h2 { font-size: clamp(1.875rem, 4vw, 2.5rem); line-height: 1.15; letter-spacing: -.035em; font-weight: 600; margin: .5rem 0 2.5rem; }
+    h3 { font-size: 1.125rem; line-height: 1.5; font-weight: 600; letter-spacing: -.01em; }
+    p, li { color: var(--muted); }
+
+    .job { display: grid; grid-template-columns: 14rem 1fr; gap: 2rem; padding: 2rem 0; border-top: 1px solid var(--line); }
+    .when { font: .8125rem/2 var(--mono); color: var(--muted); }
+    .org { color: var(--accent); font-weight: 500; font-size: .9375rem; }
+    .job ul { padding-left: 1.1rem; margin-top: .75rem; }
+    .job p:not(.org) { margin-top: .75rem; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; }
+    .card { display: flex; flex-direction: column; gap: .5rem; background: var(--card); border: 1px solid var(--line); border-radius: .75rem; padding: 1.5rem; }
+    a.card { transition: border-color .15s, transform .15s; }
+    a.card:hover { color: var(--text); border-color: var(--accent); transform: translateY(-2px); }
+    .card p { font-size: .9375rem; }
+    .more { margin-top: auto; padding-top: .5rem; color: var(--accent); font-size: .875rem; font-weight: 600; }
+
+    .skills { display: grid; grid-template-columns: 14rem 1fr; gap: 1.5rem 2rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; }
+    .tags li { font: .8125rem var(--mono); color: var(--text); border: 1px solid var(--line); background: var(--card); border-radius: .375rem; padding: .25rem .625rem; }
+
+    footer { padding: 4rem 2rem; text-align: center; }
+    footer .actions { justify-content: center; }
+
+    @media (max-width: 800px) {
+      section { padding: 3.5rem 1.25rem; }
+      .hero { grid-template-columns: minmax(0, 1fr); padding-block: 4rem; }
+      .job, .skills { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+      .skills h3 { margin-top: 1rem; }
+      nav a { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } a.card { transition: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <a class="logo" href="#top">Kira Yager</a>
+      <nav aria-label="Main">
+        <a href="#experience">Experience</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#skills">Skills</a>
+        <a href="#writing">Writing</a>
+        <div class="popover-trigger">
+          <button type="button" id="contact-btn">Contact</button>
+        </div>
+        <button type="button" id="theme">Theme</button>
+      </nav>
+      <div id="contact-popover" class="popover">
+        <h4>Get in touch</h4>
+        <div class="popover-item">
+          <span>📧</span>
+          <a href="mailto:kirafyi@proton.me">kirafyi@proton.me</a>
+        </div>
+        <div class="popover-item">
+          <span>📱</span>
+          <span>+1 (727) 598-2474</span>
+        </div>
+        <div class="popover-item">
+          <span>🏆</span>
+          <a href="https://www.credly.com/users/kyager/badges" target="_blank" rel="noopener">Credly badges</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="frame" id="top">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">New Port Richey, FL · Willing to relocate anywhere</p>
+        <h1>System administrator who finds a way to <span>get it done.</span></h1>
+        <p class="lead">My objective is to constantly improve myself and learn as much as I can. I don't believe in the phrase "We can't do that". I think anything can be done, it just takes dedication and willpower. I strive to do the best I can in everything, even the most menial tasks.</p>
+        <div class="actions">
+          <a class="btn primary" href="mailto:kirafyi@proton.me">Email me</a>
+          <a class="btn" href="#experience">View experience</a>
+        </div>
+      </div>
+      <div class="code">
+        <div class="dots">kira.js</div>
+<pre><code><span class="k">const</span> kira = {
+  <span class="p">name</span>: <span class="s">"Kira Yager"</span>,
+  <span class="p">role</span>: <span class="s">"System Administrator"</span>,
+  <span class="p">cloud</span>: [<span class="s">"AWS"</span>, <span class="s">"Linux"</span>],
+  <span class="p">web</span>: [<span class="s">"React"</span>, <span class="s">"Svelte"</span>,
+        <span class="s">"Node.js"</span>, <span class="s">"Laravel"</span>],
+  <span class="p">veteran</span>: <span class="s">"U.S. Navy"</span>,
+  <span class="p">authorizedInUS</span>: <span class="k">true</span>,
+};</code></pre>
+      </div>
+    </section>
+
+    <section id="experience">
+      <p class="eyebrow">Work experience</p>
+      <h2>Where I've worked.</h2>
+
+      <article class="job">
+        <p class="when">Feb 2025 — Present</p>
+        <div>
+          <h3>Services Host</h3>
+          <p class="org">Walmart · Oldsmar, FL</p>
+          <ul>
+            <li>Delivered exceptional customer service by addressing inquiries and resolving issues promptly.</li>
+            <li>Promoted sales through effective product knowledge and engaging customer interactions.</li>
+            <li>Managed the cash drawer with accuracy and ensured all transactions were balanced and recorded correctly.</li>
+            <li>Processed transactions efficiently, maintaining a high level of accuracy and customer satisfaction.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="job">
+        <p class="when">Feb 2024 — Present</p>
+        <div>
+          <h3>Courier / Delivery Driver</h3>
+          <p class="org">DoorDash · Palm Harbor, FL</p>
+          <p>Deliver food and other items from restaurants and stores to customers.</p>
+        </div>
+      </article>
+
+      <article class="job">
+        <p class="when">Feb 2022 — Jan 2024</p>
+        <div>
+          <h3>Systems Administrator</h3>
+          <p class="org">Simple Syllabus · Tampa, FL</p>
+          <ul>
+            <li>Managed cloud infrastructure.</li>
+            <li>Deployed new application releases.</li>
+            <li>Monitored and troubleshot network and system issues.</li>
+            <li>Developed new internal applications to automate many tasks.</li>
+          </ul>
+          <p>I also created a system for our developers to develop and test their code on AWS using a simple web-based interface, which allowed them to quickly work on multiple things in isolation.</p>
+        </div>
+      </article>
+
+      <article class="job">
+        <p class="when">Jan 2013 — Feb 2022</p>
+        <div>
+          <h3>Web Developer</h3>
+          <p class="org">Mortgage Web Success</p>
+          <ul>
+            <li>Handled customer support tickets.</li>
+            <li>Designed client websites for their particular niche and updated them as needed.</li>
+            <li>Ensured client sites followed parent-company compliance and accessibility guidelines.</li>
+            <li>Designed and updated the backend dashboard clients used to manage their own sites, adding new APIs and integrations with popular services such as Zillow and Google.</li>
+            <li>Created and managed a mailing platform clients used to keep in touch with their loan clients.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="job">
+        <p class="when">2012 — 2013</p>
+        <div>
+          <h3>IT Assistant</h3>
+          <p class="org">The Marketing Animals · Palm Harbor, FL</p>
+          <p>Updated and maintained websites for various marketing niches, including mortgage marketing and juicing. Created sales and landing pages, fixed technical issues and automated many everyday tasks.</p>
+        </div>
+      </article>
+
+      <article class="job">
+        <p class="when">Oct 2010 — 2013</p>
+        <div>
+          <h3>Hospital Corpsman (FMF)</h3>
+          <p class="org">United States Navy · Petty Officer Third Class</p>
+          <p>Assisted in the prevention and treatment of disease and injury, and helped health care professionals provide medical care to Navy personnel and their families.</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="certifications">
+      <p class="eyebrow">Licenses, certifications &amp; education</p>
+      <h2>Always learning.</h2>
+      <div class="grid">
+        <a class="card" href="https://www.freecodecamp.org/certification/kyager/responsive-web-design" target="_blank" rel="noopener">
+          <p class="when">Nov 2021 — Present</p>
+          <h3>Responsive Web Design</h3>
+          <p>freeCodeCamp.org certification representing approximately 300 hours of coursework.</p>
+          <span class="more">View certificate →</span>
+        </a>
+        <a class="card" href="https://www.credly.com/badges/afd36b3d-f47b-43d7-95b4-a992d23c8fd4" target="_blank" rel="noopener">
+          <p class="when">Jan 2022 — Jan 2025</p>
+          <h3>AWS Certified Cloud Practitioner</h3>
+          <p>Foundational understanding of AWS Cloud services, their uses, and the essentials for setting up AWS-focused projects.</p>
+          <span class="more">View badge →</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="skills">
+      <p class="eyebrow">Skills</p>
+      <h2>Tools of the trade.</h2>
+      <div class="skills">
+        <h3>Systems &amp; cloud</h3>
+        <ul class="tags"><li>AWS</li><li>Linux</li><li>System administration</li><li>Computer networking</li><li>Software troubleshooting</li><li>Help desk</li><li>Technical support</li><li>Git</li></ul>
+        <h3>Development</h3>
+        <ul class="tags"><li>JavaScript</li><li>ES6</li><li>React</li><li>Svelte</li><li>Node.js</li><li>PHP</li><li>Laravel</li><li>MySQL</li><li>HTML5</li><li>CSS</li><li>Bootstrap</li><li>Computer science</li></ul>
+        <h3>Design</h3>
+        <ul class="tags"><li>Web design</li><li>User interface (UI)</li><li>Graphic design</li><li>Adobe Creative Suite</li><li>Photoshop</li><li>Illustrator</li></ul>
+        <h3>People &amp; more</h3>
+        <ul class="tags"><li>Customer service</li><li>Team leadership</li><li>Organization</li><li>Typing</li><li>Microsoft Office</li><li>Social networking</li><li>CPR certified</li></ul>
+      </div>
+    </section>
+
+    <section id="writing">
+      <p class="eyebrow">Publications · August 2021</p>
+      <h2>Things I've written.</h2>
+      <div class="grid">
+        <a class="card" href="https://blog.fabledbits.com/create-a-serverless-api-with-aws-api-gateway-lambda-and-dynamodb" target="_blank" rel="noopener">
+          <h3>Create a Serverless API with AWS API Gateway, Lambda, and DynamoDB</h3>
+          <span class="more">Read article →</span>
+        </a>
+        <a class="card" href="https://blog.fabledbits.com/learn-all-about-aws-databases-and-amazon-rds" target="_blank" rel="noopener">
+          <h3>Learn all about AWS Databases and Amazon RDS</h3>
+          <p>A study guide for acing your AWS Certified Solutions Architect exam.</p>
+          <span class="more">Read article →</span>
+        </a>
+        <a class="card" href="https://blog.fabledbits.com/amazon-simple-notification-service" target="_blank" rel="noopener">
+          <h3>Amazon Simple Notification Service</h3>
+          <p>From push notifications to critical application alerts, Amazon SNS is very versatile.</p>
+          <span class="more">Read article →</span>
+        </a>
+        <a class="card" href="https://blog.fabledbits.com/what-is-amazon-simple-queue-service" target="_blank" rel="noopener">
+          <h3>What is Amazon Simple Queue Service?</h3>
+          <span class="more">Read article →</span>
+        </a>
+        <a class="card" href="https://blog.fabledbits.com/amazon-simple-workflow-service" target="_blank" rel="noopener">
+          <h3>Amazon Simple Workflow Service</h3>
+          <p>Using workflows to handle your data processing.</p>
+          <span class="more">Read article →</span>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <h2>Let's work together.</h2>
+      <p>Authorized to work in the U.S. and willing to relocate anywhere.</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:kirafyi@proton.me">kirafyi@proton.me</a>
+        <a class="btn" href="https://www.credly.com/users/kyager/badges" target="_blank" rel="noopener">Credly badges</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    const saved = localStorage.getItem("theme");
+    if (saved) root.style.colorScheme = saved;
+    document.getElementById("theme").addEventListener("click", () => {
+      const current = root.style.colorScheme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      const next = current === "dark" ? "light" : "dark";
+      root.style.colorScheme = next;
+      localStorage.setItem("theme", next);
+    });
+
+    // Contact popover
+    const contactBtn = document.getElementById("contact-btn");
+    const contactPopover = document.getElementById("contact-popover");
+    contactBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      contactPopover.classList.toggle("open");
+    });
+    document.addEventListener("click", (e) => {
+      if (!contactBtn.contains(e.target) && !contactPopover.contains(e.target)) {
+        contactPopover.classList.remove("open");
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        contactPopover.classList.remove("open");
+      }
+    });
+  </script>
+</body>
+</html>
